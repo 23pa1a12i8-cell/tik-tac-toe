@@ -1,0 +1,97 @@
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        char[][] board = new char[3][3];
+
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                board[r][c] = ' ';
+            }
+        }
+
+        char player = 'X';
+        boolean gameover = false;
+        int moves = 0;
+
+        while (!gameover) {
+            printBoard(board);
+            System.out.println("Player " + player + " enter row and column (0-2): ");
+
+            int r = sc.nextInt();
+            int c = sc.nextInt();
+
+            // bounds check
+            if (r < 0 || r >= 3 || c < 0 || c >= 3) {
+                System.out.println("Invalid position!");
+                continue;
+            }
+
+            if (board[r][c] == ' ') {
+                board[r][c] = player;
+                moves++;
+
+                gameover = haveOwn(board, player);
+
+                if (gameover) {
+                    System.out.println("Player " + player + " has won the match");
+                } else if (moves == 9) {
+                    System.out.println("It's a draw!");
+                    gameover = true;
+                } else {
+                    player = (player == 'X') ? 'O' : 'X';
+                }
+            } else {
+                System.out.println("Invalid move, cell already occupied!");
+            }
+        }
+
+        printBoard(board);
+        sc.close();
+    }
+
+    private static boolean haveOwn(char[][] board, char player) {
+        // rows
+        for (int r = 0; r < 3; r++) {
+            if (board[r][0] == player &&
+                board[r][1] == player &&
+                board[r][2] == player) {
+                return true;
+            }
+        }
+
+        // columns
+        for (int c = 0; c < 3; c++) {
+            if (board[0][c] == player &&
+                board[1][c] == player &&
+                board[2][c] == player) {
+                return true;
+            }
+        }
+
+        // diagonals
+        if (board[0][0] == player &&
+            board[1][1] == player &&
+            board[2][2] == player) {
+            return true;
+        }
+
+        if (board[0][2] == player &&
+            board[1][1] == player &&
+            board[2][0] == player) {
+            return true;
+        }
+
+        return false;
+    }
+
+    private static void printBoard(char[][] board) {
+        for (int r = 0; r < board.length; r++) {
+            for (int c = 0; c < board[0].length; c++) {
+                System.out.print(board[r][c] + " | ");
+            }
+            System.out.println();
+        }
+    }
+}
